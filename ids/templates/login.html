@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Login - WiFi IDS{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>🔐 Login</h2>
+<form method="POST" novalidate>
+        {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+        {% endif %}
+        <div class="form-group">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" placeholder="admin" autocomplete="off" value="{{ request.form.username if request.form else '' }}">
+        </div>
+        <div class="form-group">
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" placeholder="admin123" autocomplete="off">
+        </div>
+        <button type="submit" class="btn">Login</button>
+    </form>
+    <p style="margin-top: 1rem; font-size: 0.9rem;">
+        Default: admin / admin123
+    </p>
+</div>
+{% endblock %}

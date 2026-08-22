@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - WiFi IDS{% endblock %}
+
+{% block content %}
+<div class="card">
+<h2>📊 WiFi Intrusion Dashboard</h2>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin: 1.5rem 0;">
+    <div>
+        <button onclick="startScan()" class="btn" id="scanBtn">🔄 Start Scanning</button>
+    </div>
+    <div>
+        <a href="{{ url_for('features') }}" class="btn">← Back to Features</a>
+    </div>
+</div>
+    
+    <!-- Summary Cards -->
+    <div class="summary-grid">
+        <div class="summary-card card safe">
+            <h3>{{ summary.total or 0 }}</h3>
+            <p>Total Networks</p>
+        </div>
+        <div class="summary-card card safe">
+            <h3>{{ summary.safe or 0 }}</h3>
+            <p>🟢 Safe</p>
+        </div>
+        <div class="summary-card card" style="border-left: 5px solid #facc15;">
+            <h3>{{ summary.suspicious or 0 }}</h3>
+            <p>🟡 Suspicious</p>
+        </div>
+        <div class="summary-card card" style="border-left: 5px solid #ef4444;">
+            <h3>{{ summary.vulnerable or 0 }}</h3>
+            <p>🔴 Vulnerable</p>
+        </div>
+        <div class="summary-card card vulnerable">
+            <h3>{{ summary.evil_twin or 0 }}</h3>
+            <p>👯 Evil Twin</p>
+        </div>
+    </div>
+
+    <!-- Networks Table -->
+    <div class="card">
+        <h3>📋 Network Analysis ({{ scans|length }} networks)</h3>
+        {% if scans %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>SSID</th>
+                    <th>BSSID</th>
+                    <th>Signal</th>
+        <th>Security Type</th>
+                    <th>Status</th>
+                    <th>Reason</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for scan in scans %}
+                <tr>
+                    <td>{{ scan.id }}</td>
+                    <td>{{ scan.ssid }}</td>
+                    <td>{{ scan.bssid }}</td>
+                    <td>{{ scan.signal }}%</td>
+                    <td>{{ scan.security }}</td>
+                    <td class="status-{{ scan.status.lower() }}">{{ scan.status }}</td>
+                    <td>{{ scan.reason or '-' }}</td>
+                    <td>{{ scan.timestamp.strftime('%H:%M:%S') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No networks scanned yet. Click "Start" on features to begin.</p>
+        {% endif %}
+    </div>
+    
+</div>
+</div>
+</div>
+
+<div style="margin-top: 2rem; text-align: center;">
+    <div id="scanStatus"></div>
+</div>
+{% endblock %}

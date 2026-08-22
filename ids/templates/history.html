@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}History - WiFi IDS{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>🕘 Scan History</h2>
+    <div class="card">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>SSID</th>
+                    <th>BSSID</th>
+                    <th>Status</th>
+                    <th>Signal</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for scan in scans %}
+                <tr>
+                    <td>{{ scan.id }}</td>
+                    <td>{{ scan.ssid }}</td>
+                    <td>{{ scan.bssid }}</td>
+                    <td class="status-{{ scan.status.lower() }}">{{ scan.status }}</td>
+                    <td>{{ scan.signal }}%</td>
+                    <td>{{ scan.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div style="text-align: center; margin-top: 2rem;">
+        <a href="{{ url_for('features') }}" class="btn">← Back to Features</a>
+    </div>
+</div>
+{% endblock %}
